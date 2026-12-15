@@ -1,0 +1,19 @@
+[Unit]
+Description=IDZ 37 custom Linux data agent for Zabbix
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+ExecStart=/usr/bin/python3 /usr/local/lib/idz37/agent.py --host debian-idz37 --disk vda --interface enp0s2 --queue %S/idz37/outbox.sqlite3
+StateDirectory=idz37
+StateDirectoryMode=0700
+Restart=on-failure
+RestartSec=3s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
